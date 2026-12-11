@@ -37,7 +37,7 @@ tests/
 - **Ubicacion**: `config/config.base.yaml` (plantilla) y `config/config.yaml` (usuario)
 - **Prioridad**: `config/config.yaml` > `config/config.base.yaml`
 - **Valores**:
-  - `id_empleado`: ID del empleado en Factorial HR
+  - `id_empleado`: ID opaco del empleado en Factorial HR, guardado como texto (entre comillas)
   - `cookie_sesion`: Cookie de sesion para autenticacion
 
 ## API REST - Endpoints
@@ -48,29 +48,29 @@ tests/
    - Params: start_on (YYYY-MM-DD), end_on (YYYY-MM-DD), id (empleado)
    - Response: Array de dias con is_laborable, is_leave
 
-2. **Tiempos Estimados**: `GET /api/2026-04-01/resources/attendance/estimated_times?employee_ids[]=&start_on=&end_on=`
+2. **Tiempos Estimados**: `GET /api/2026-07-01/resources/attendance/estimated_times?employee_ids[]=&start_on=&end_on=`
    - Params: employee_ids[], start_on, end_on
    - Response: { data: [{ date, minutes }], meta: {...} }
 
-3. **Dias con Imputaciones**: `GET /api/2026-04-01/resources/attendance/worked_times?employee_ids[]=&start_on=&end_on=&include_time_range_category=true&include_non_attendable_employees=true`
+3. **Dias con Imputaciones**: `GET /api/2026-07-01/resources/attendance/worked_times?employee_ids[]=&start_on=&end_on=&include_time_range_category=true&include_non_attendable_employees=true`
    - Params: employee_ids[], start_on, end_on
    - Response: { data: [{ date, minutes, worked_time_blocks }], meta: {...} }
 
-4. **Shifts/Imputaciones**: `GET /api/2026-04-01/resources/attendance/shifts?employee_ids[]=&start_on=&end_on=`
+4. **Shifts/Imputaciones**: `GET /api/2026-07-01/resources/attendance/shifts?employee_ids[]=&start_on=&end_on=`
    - Params: employee_ids[], start_on, end_on
    - Response: { data: [{ id, date, clock_in, clock_out, workable, minutes }], meta: {...} }
 
 ### Endpoints de Modificacion
 
-5. **CreateShift**: `POST /api/2026-04-01/resources/attendance/shifts`
+5. **CreateShift**: `POST /api/2026-07-01/resources/attendance/shifts`
    - Body: { employee_id, date (YYYY-MM-DD), clock_in (YYYY-MM-DDTHH:MM:SS), clock_out (YYYY-MM-DDTHH:MM:SS) }
    - Response: Shift creado completo
 
-6. **UpdateShift**: `PUT /api/2026-04-01/resources/attendance/shifts/{id}`
+6. **UpdateShift**: `PUT /api/2026-07-01/resources/attendance/shifts/{id}`
    - Body: { id, clock_in, clock_out }
    - Response: Shift actualizado
 
-7. **DeleteShift**: `DELETE /api/2026-04-01/resources/attendance/shifts/{id}`
+7. **DeleteShift**: `DELETE /api/2026-07-01/resources/attendance/shifts/{id}`
    - Response: Shift eliminado
 
 ## Comandos CLI
@@ -81,6 +81,8 @@ tests/
 | `factorialhr-j imputar --fecha DD/MM/YYYY --inicio HH:MM --fin HH:MM` | Crea nueva imputacion |
 | `factorialhr-j actualizar-imputacion --idshift ID --inicio HH:MM --fin HH:MM` | Modifica imputacion existente |
 | `factorialhr-j borrar-imputacion --idshift ID` | Elimina imputacion |
+
+Los IDs de empleado y shift son identificadores opacos: se manejan como texto y no deben convertirse a numeros.
 
 ## Dependencias
 

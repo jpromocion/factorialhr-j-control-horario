@@ -6,13 +6,14 @@ from factorialhr_j.models import Shift, CalendarDay
 
 @pytest.fixture
 def mock_employee_id():
-    return 12345
+    return "12345"
 
 
 @pytest.fixture
 def sample_shift():
     return Shift(
-        id=499186575,
+        id="499186575",
+        employee_id="12345",
         date="2026-06-02",
         clock_in="2026-06-02T08:00:00",
         clock_out="2026-06-02T15:00:00",

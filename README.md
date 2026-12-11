@@ -83,7 +83,7 @@ cp config/config.base.yaml config/config.yaml
 ```
 
 2. Edita `config/config.yaml` y establece tus valores:
-   - `id_empleado`: Tu ID de empleado en Factorial HR. Ver como se saca la cookie, y se ve facilmente cual es tu id interno.
+   - `id_empleado`: Tu ID de empleado en Factorial HR, guardado como texto (entre comillas). Se trata como identificador opaco; no lo conviertas a numero.
    - `cookie_sesion`: La cookie de sesion (obtenida del navegador tras hacer login en la aplicacion web)
 **Importante**: El archivo `config/config.yaml` esta en `.gitignore` y nunca debe subirse al repositorio.
 
@@ -193,7 +193,7 @@ factorialhr-j imputar --humanizar --fecha "02/06/2026" --inicio "08:00,16:00" --
 
 # 3 imputaciones con rango dia / modelo. Escapado en matriz-modelo para ": todo parametro con simples '' y dentro escapar con \"
 #   3.1 Ejemplo: Imputar semana en "horario oficina" estandar
-factorialhr-j imputar --humanizar --rango "01/06/2026-05/06/2026" --matriz-modelo '[{\"dia\": \"L\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"14:00\"},{\"inicio\": \"15:00\",\"fin\": \"17:30\"}]},{\"dia\": \"M\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"14:00\"},{\"inicio\": \"15:00\",\"fin\": \"17:30\"}]},{\"dia\": \"X\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"14:00\"},{\"inicio\": \"15:00\",\"fin\": \"17:30\"}]},{\"dia\": \"J\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"14:00\"},{\"inicio\": \"15:00\",\"fin\": \"17:30\"}]},{\"dia\": \"V\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"14:00\"}]}]'
+factorialhr-j imputar --humanizar --rango "09/12/2026-11/12/2026" --matriz-modelo '[{\"dia\": \"L\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"14:00\"},{\"inicio\": \"15:00\",\"fin\": \"17:30\"}]},{\"dia\": \"M\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"14:00\"},{\"inicio\": \"15:00\",\"fin\": \"17:30\"}]},{\"dia\": \"X\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"14:00\"},{\"inicio\": \"15:00\",\"fin\": \"17:30\"}]},{\"dia\": \"J\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"14:00\"},{\"inicio\": \"15:00\",\"fin\": \"17:30\"}]},{\"dia\": \"V\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"14:00\"}]}]'
 
 #   3.2 Ejemplo: Imputar semana en horario reducido verano (con "descanso" intermedio)
 factorialhr-j imputar --humanizar --rango "06/07/2026-10/07/2026" --matriz-modelo '[{\"dia\": \"L\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"12:00\"},{\"inicio\": \"12:15\",\"fin\": \"15:15\"}]},{\"dia\": \"M\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"12:00\"},{\"inicio\": \"12:15\",\"fin\": \"15:15\"}]},{\"dia\": \"X\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"12:00\"},{\"inicio\": \"12:15\",\"fin\": \"15:15\"}]},{\"dia\": \"J\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"12:00\"},{\"inicio\": \"12:15\",\"fin\": \"15:15\"}]},{\"dia\": \"V\",\"imputaciones\": [{\"inicio\": \"08:00\",\"fin\": \"12:00\"},{\"inicio\": \"12:15\",\"fin\": \"15:15\"}]}]'
@@ -321,6 +321,7 @@ factorialhr-j borrar-imputacion --fecha "02/06/2026"
 ```
 Parametros:
 - **idshift**: Id de la imputación concreta a eliminar. Es devuelto por comandos anteriores.
+- Los IDs de empleado y de shift son identificadores opacos y se aceptan como texto, aunque solo contengan digitos.
 - **fecha**: Forma de invocar alternativa "idshift". Fecha del día en formato "DD/MM/YYY". Buscará las imputaciones (shifts) de ese día, y las eleminará.
 
 **Salida de ejemplo:**

@@ -27,9 +27,9 @@ def load_config() -> dict:
     return config_data
 
 
-def get_employee_id() -> int:
+def get_employee_id() -> str:
     config = load_config()
-    return int(config.get("id_empleado", 0))
+    return str(config.get("id_empleado", 0))
 
 
 def get_cookie() -> str:

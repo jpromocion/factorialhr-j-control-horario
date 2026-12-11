@@ -3,8 +3,8 @@ from dataclasses import dataclass
 
 @dataclass
 class Shift:
-    id: int
-    employee_id: int
+    id: str
+    employee_id: str
     date: str
     clock_in: str
     clock_out: str

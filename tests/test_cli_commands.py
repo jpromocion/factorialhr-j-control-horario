@@ -60,7 +60,7 @@ class TestImputarCommand:
         mock_service = MagicMock()
         mock_factorial_service_class.return_value = mock_service
 
-        mock_shift = Shift(499186575, 12345, "2026-06-02", "2026-06-02T08:00:00", "2026-06-02T15:00:00", True, 420)
+        mock_shift = Shift("499186575", "12345", "2026-06-02", "2026-06-02T08:00:00", "2026-06-02T15:00:00", True, 420)
         mock_service.create_shift.return_value = mock_shift
 
         result = runner.invoke(cli, [
@@ -77,8 +77,8 @@ class TestImputarCommand:
         mock_service = MagicMock()
         mock_factorial_service_class.return_value = mock_service
 
-        mock_shift1 = Shift(1, 12345, "2026-06-02", "2026-06-02T08:00:00", "2026-06-02T15:00:00", True, 420)
-        mock_shift2 = Shift(2, 12345, "2026-06-02", "2026-06-02T16:00:00", "2026-06-02T17:30:00", True, 90)
+        mock_shift1 = Shift("1", "12345", "2026-06-02", "2026-06-02T08:00:00", "2026-06-02T15:00:00", True, 420)
+        mock_shift2 = Shift("2", "12345", "2026-06-02", "2026-06-02T16:00:00", "2026-06-02T17:30:00", True, 90)
         mock_service.create_shift.side_effect = [mock_shift1, mock_shift2]
 
         result = runner.invoke(cli, [
@@ -155,8 +155,8 @@ class TestImputarCommand:
         mock_service = MagicMock()
         mock_factorial_service_class.return_value = mock_service
 
-        mock_shift1 = Shift(1, 12345, "2026-06-02", "2026-06-02T08:00:00", "2026-06-02T15:00:00", True, 420)
-        mock_shift2 = Shift(2, 12345, "2026-06-02", "2026-06-02T16:00:00", "2026-06-02T17:30:00", True, 90)
+        mock_shift1 = Shift("1", "12345", "2026-06-02", "2026-06-02T08:00:00", "2026-06-02T15:00:00", True, 420)
+        mock_shift2 = Shift("2", "12345", "2026-06-02", "2026-06-02T16:00:00", "2026-06-02T17:30:00", True, 90)
         mock_service.create_shift.side_effect = [mock_shift1, mock_shift2]
 
         result = runner.invoke(cli, [
@@ -177,7 +177,7 @@ class TestImputarCommand:
         mock_service = MagicMock()
         mock_factorial_service_class.return_value = mock_service
 
-        mock_shift = Shift(1, 12345, "2026-06-02", "2026-06-02T08:00:00", "2026-06-02T15:00:00", True, 420)
+        mock_shift = Shift("1", "12345", "2026-06-02", "2026-06-02T08:00:00", "2026-06-02T15:00:00", True, 420)
         mock_service.create_shift.return_value = mock_shift
 
         result = runner.invoke(cli, [
@@ -196,19 +196,23 @@ class TestActualizarImputacionCommand:
         mock_service = MagicMock()
         mock_factorial_service_class.return_value = mock_service
 
-        mock_shift = Shift(499186575, 12345, "2026-06-02", "2026-06-02T09:00:00", "2026-06-02T16:00:00", True, 420)
+        shift_id = "900719925474099312345"
+        mock_shift = Shift(shift_id, "12345", "2026-06-02", "2026-06-02T09:00:00", "2026-06-02T16:00:00", True, 420)
         mock_service.get_shifts.return_value = [mock_shift]
         mock_service.update_shift.return_value = mock_shift
 
         result = runner.invoke(cli, [
             "actualizar-imputacion",
-            "--idshift", "499186575",
+            "--idshift", shift_id,
             "--inicio", "09:00",
             "--fin", "16:00"
         ])
 
         assert result.exit_code == 0
         assert "actualizada OK" in result.output
+        mock_service.update_shift.assert_called_once_with(
+            shift_id, "2026-06-02T09:00:00", "2026-06-02T16:00:00"
+        )
 
     def test_actualizar_invalid_time(self, runner):
         result = runner.invoke(cli, [
@@ -226,24 +230,26 @@ class TestBorrarImputacionCommand:
         mock_service = MagicMock()
         mock_factorial_service_class.return_value = mock_service
 
-        mock_shift = Shift(499186575, 12345, "2026-06-02", "2026-06-02T08:00:00", "2026-06-02T15:00:00", True, 420)
+        shift_id = "900719925474099312345"
+        mock_shift = Shift(shift_id, "12345", "2026-06-02", "2026-06-02T08:00:00", "2026-06-02T15:00:00", True, 420)
         mock_service.delete_shift.return_value = mock_shift
 
         result = runner.invoke(cli, [
             "borrar-imputacion",
-            "--idshift", "499186575"
+            "--idshift", shift_id
         ])
 
         assert result.exit_code == 0
         assert "eliminadas: 1" in result.output
+        mock_service.delete_shift.assert_called_once_with(shift_id)
 
     def test_borrar_by_fecha_success(self, runner, mock_factorial_service_class):
         mock_service = MagicMock()
         mock_factorial_service_class.return_value = mock_service
 
         mock_shifts = [
-            Shift(1, 12345, "2026-06-02", "2026-06-02T08:00:00", "2026-06-02T15:00:00", True, 420),
-            Shift(2, 12345, "2026-06-02", "2026-06-02T16:00:00", "2026-06-02T17:30:00", True, 90),
+            Shift("900719925474099312345", "12345", "2026-06-02", "2026-06-02T08:00:00", "2026-06-02T15:00:00", True, 420),
+            Shift("900719925474099312346", "12345", "2026-06-02", "2026-06-02T16:00:00", "2026-06-02T17:30:00", True, 90),
         ]
         mock_service.get_shifts.return_value = mock_shifts
         mock_service.delete_shift.side_effect = mock_shifts
@@ -255,6 +261,10 @@ class TestBorrarImputacionCommand:
 
         assert result.exit_code == 0
         assert mock_service.delete_shift.call_count == 2
+        assert [call.args[0] for call in mock_service.delete_shift.call_args_list] == [
+            "900719925474099312345",
+            "900719925474099312346",
+        ]
 
     def test_borrar_both_params_error(self, runner):
         result = runner.invoke(cli, [

@@ -160,10 +160,10 @@ def imputar(fecha: Optional[str], inicio: Optional[str], fin: Optional[str],
 
 
 @cli.command("actualizar-imputacion")
-@click.option("--idshift", required=True, type=int, help="ID del shift")
+@click.option("--idshift", required=True, type=str, help="ID del shift (identificador opaco)")
 @click.option("--inicio", required=True, help="Hora inicio (HH:MM)")
 @click.option("--fin", required=True, help="Hora fin (HH:MM)")
-def actualizar_imputacion(idshift: int, inicio: str, fin: str):
+def actualizar_imputacion(idshift: str, inicio: str, fin: str):
     try:
         validate_time(inicio, "--inicio")
         validate_time(fin, "--fin")
@@ -188,9 +188,9 @@ def actualizar_imputacion(idshift: int, inicio: str, fin: str):
 
 
 @cli.command("borrar-imputacion")
-@click.option("--idshift", type=int, help="ID del shift")
+@click.option("--idshift", type=str, help="ID del shift (identificador opaco)")
 @click.option("--fecha", help="Fecha (DD/MM/YYYY) - elimina todas las imputaciones del dia")
-def borrar_imputacion(idshift: Optional[int], fecha: Optional[str]):
+def borrar_imputacion(idshift: Optional[str], fecha: Optional[str]):
     try:
         service = FactorialService()
         employee_id = get_employee_id()
